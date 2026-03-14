@@ -2,383 +2,420 @@
 
 import { FadeInUp } from '@/components/fade-in-up';
 import { ShineBorder } from '@/components/shine-border';
-import { AnimatedGrid } from '@/components/animated-grid';
 import { cn } from '@/lib/utils';
 
 export default function HomePage() {
   return (
     <>
-      <style>{`
-        .flame-gradient {
-          background: linear-gradient(45deg, #D73502, #F4A460, #FFD700);
-          background-size: 200% 200%;
-          animation: flame-pulse 3s ease-in-out infinite;
-        }
-        @keyframes flame-pulse {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .tile-border {
-          position: relative;
-        }
-        .tile-border::after {
-          content: '';
-          position: absolute;
-          bottom: -20px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 60px;
-          height: 4px;
-          background: linear-gradient(90deg, #D73502, #F4A460, #FFD700, #D73502);
-          background-size: 200% 100%;
-          animation: tile-shimmer 2s linear infinite;
-        }
-        @keyframes tile-shimmer {
-          0% { background-position: -200% 0; }
-          100% { background-position: 200% 0; }
-        }
-        .adobe-texture {
-          position: relative;
-          background-attachment: fixed;
-        }
-        .adobe-texture::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: radial-gradient(circle at 20% 30%, rgba(215, 53, 2, 0.1) 0%, transparent 50%),
-                      radial-gradient(circle at 80% 70%, rgba(244, 164, 96, 0.1) 0%, transparent 50%);
-          pointer-events: none;
-        }
-        .hover-flame:hover {
-          box-shadow: 0 8px 32px rgba(215, 53, 2, 0.3);
-          transform: translateY(-2px);
-          transition: all 0.3s ease;
-        }
-      `}</style>
-
       {/* Hero Section */}
-      <section className="hero">
-        <div 
-          className="hero-bg" 
-          style={{ 
-            backgroundImage: 'linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url(https://source.unsplash.com/1920x1080/?sizzling%20mexican%20fajitas%20flames%20cast%20iron%20skillet%20dramatic%20lighting)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundAttachment: 'fixed'
-          }}
-        >
-          <div className="hero-content">
-            <FadeInUp delay={0}>
-              <div className="hero-subtitle" style={{ color: '#FFD700' }}>Authentic Mexican Fire</div>
-            </FadeInUp>
-            <FadeInUp delay={200}>
-              <h1 className="hero-title" style={{ fontFamily: 'var(--font-heading)', color: '#FFF8DC' }}>
-                Experience the bold flavors and vibrant spirit of Mexico
-              </h1>
-            </FadeInUp>
-            <FadeInUp delay={400}>
-              <p className="hero-desc" style={{ color: '#F4A460' }}>
-                At Fuego, every dish ignites your senses with traditional recipes and fresh ingredients
-              </p>
-            </FadeInUp>
-            <FadeInUp delay={600}>
-              <div className="hero-buttons">
-                <a href="#contact" className="btn-primary" style={{ backgroundColor: '#D73502', borderColor: '#D73502' }}>Reserve Your Table</a>
-                <a href="#menu" className="btn-outline" style={{ borderColor: '#FFD700', color: '#FFD700' }}>View Menu</a>
-              </div>
-            </FadeInUp>
-          </div>
+      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://source.unsplash.com/1920x1080/?handmade tortillas being pressed mexican restaurant kitchen" 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover scale-105" 
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
+          <div className="absolute inset-0 flame-gradient opacity-20" />
         </div>
-      </section>
-
-      {/* Stats Bar */}
-      <section className="stats-bar" style={{ backgroundColor: '#D73502', color: '#FFF8DC' }}>
-        <div className="stats-inner">
+        
+        <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
           <FadeInUp delay={0}>
-            <div className="stat-item">
-              <div className="stat-number" style={{ color: '#FFD700' }}>25+</div>
-              <div className="stat-label">Years of Tradition</div>
-            </div>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight font-[var(--font-heading)] leading-[0.9]">
+              Artisanal Mexican Cuisine Meets Scottsdale Sophistication
+            </h1>
           </FadeInUp>
           <FadeInUp delay={200}>
-            <div className="stat-item">
-              <div className="stat-number" style={{ color: '#FFD700' }}>10K+</div>
-              <div className="stat-label">Happy Guests</div>
-            </div>
+            <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Where handmade tortillas, tableside theater, and premium tequila create unforgettable dining experiences
+            </p>
           </FadeInUp>
           <FadeInUp delay={400}>
-            <div className="stat-item">
-              <div className="stat-number" style={{ color: '#FFD700' }}>50+</div>
-              <div className="stat-label">Authentic Dishes</div>
-            </div>
-          </FadeInUp>
-          <FadeInUp delay={600}>
-            <div className="stat-item">
-              <div className="stat-number" style={{ color: '#FFD700' }}>4.9</div>
-              <div className="stat-label">Star Rating</div>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <a 
+                href="#booking-cta" 
+                className="px-10 py-4 bg-[var(--color-primary)] text-white font-semibold rounded-full text-lg hover:bg-[var(--color-primary)]/90 transition-all duration-300 transform hover:scale-105"
+              >
+                Reserve Your Table
+              </a>
+              <a 
+                href="#menu-showcase" 
+                className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-full text-lg hover:bg-white hover:text-black transition-all duration-300"
+              >
+                View Menu
+              </a>
             </div>
           </FadeInUp>
         </div>
-      </section>
-
-      {/* Menu Preview */}
-      <section id="menu" className="section" style={{ backgroundColor: '#FFF8DC' }}>
-        <div className="section-inner">
-          <FadeInUp delay={0}>
-            <div className="section-header tile-border">
-              <div className="section-label" style={{ color: '#D73502' }}>Our Specialties</div>
-              <h2 className="section-title" style={{ fontFamily: 'var(--font-heading)', color: '#2F1B14' }}>Signature Dishes</h2>
-              <p className="section-desc" style={{ color: '#2F1B14' }}>Handcrafted with authentic recipes passed down through generations</p>
-            </div>
-          </FadeInUp>
-          <div className="services-grid">
-            <FadeInUp delay={200}>
-              <div className="service-card hover-flame" style={{ backgroundColor: '#FFF', borderTop: '4px solid #D73502' }}>
-                <h3 style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Carne Asada</h3>
-                <div className="price" style={{ color: '#D73502' }}>$24</div>
-                <p style={{ color: '#2F1B14' }}>Perfectly grilled steak with our signature marinade, served with fresh tortillas and pico de gallo</p>
-                <ul className="service-features">
-                  <li>Grass-fed beef</li>
-                  <li>House-made tortillas</li>
-                  <li>Fresh guacamole</li>
-                </ul>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={400}>
-              <div className="service-card hover-flame" style={{ backgroundColor: '#FFF', borderTop: '4px solid #F4A460' }}>
-                <h3 style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Chile Rellenos</h3>
-                <div className="price" style={{ color: '#D73502' }}>$19</div>
-                <p style={{ color: '#2F1B14' }}>Roasted poblano peppers stuffed with Oaxaca cheese, topped with our special ranchero sauce</p>
-                <ul className="service-features">
-                  <li>Fire-roasted poblanos</li>
-                  <li>Authentic Oaxaca cheese</li>
-                  <li>House ranchero sauce</li>
-                </ul>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={600}>
-              <div className="service-card hover-flame" style={{ backgroundColor: '#FFF', borderTop: '4px solid #FFD700' }}>
-                <h3 style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Mole Poblano</h3>
-                <div className="price" style={{ color: '#D73502' }}>$22</div>
-                <p style={{ color: '#2F1B14' }}>Traditional chicken in our complex mole sauce with over 20 spices and chocolate</p>
-                <ul className="service-features">
-                  <li>20+ authentic spices</li>
-                  <li>Mexican chocolate</li>
-                  <li>Family recipe</li>
-                </ul>
-              </div>
-            </FadeInUp>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="section section-alt adobe-texture" style={{ 
-        backgroundColor: '#2F1B14', 
-        color: '#FFF8DC',
-        backgroundImage: 'linear-gradient(rgba(47, 27, 20, 0.9), rgba(47, 27, 20, 0.9)), url(https://source.unsplash.com/1920x1080/?authentic%20mexican%20restaurant%20interior%20warm%20lighting%20terracotta)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-        <AnimatedGrid 
-          numSquares={30} 
-          maxOpacity={0.1} 
-          duration={3000} 
-          color="#D73502" 
-          className="absolute inset-0" 
-        />
-        <div className="section-inner relative z-10">
-          <FadeInUp delay={0}>
-            <div className="section-header tile-border">
-              <div className="section-label" style={{ color: '#FFD700' }}>Our Story</div>
-              <h2 className="section-title" style={{ fontFamily: 'var(--font-heading)', color: '#FFF8DC' }}>The Heart of Mexico</h2>
-              <p className="section-desc" style={{ color: '#F4A460' }}>Every dish tells the story of Mexican culinary tradition</p>
-            </div>
-          </FadeInUp>
-          <div className="experience-grid">
-            <FadeInUp delay={200}>
-              <div className="experience-step">
-                <div className="experience-number flame-gradient">01</div>
-                <h3 className="experience-title" style={{ color: '#FFD700', fontFamily: 'var(--font-heading)' }}>Traditional Recipes</h3>
-                <p className="experience-desc" style={{ color: '#F4A460' }}>Time-honored recipes passed down through generations, preserving the authentic flavors of Mexico</p>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={400}>
-              <div className="experience-step">
-                <div className="experience-number flame-gradient">02</div>
-                <h3 className="experience-title" style={{ color: '#FFD700', fontFamily: 'var(--font-heading)' }}>Fresh Ingredients</h3>
-                <p className="experience-desc" style={{ color: '#F4A460' }}>We source the finest local ingredients and import authentic spices directly from Mexico</p>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={600}>
-              <div className="experience-step">
-                <div className="experience-number flame-gradient">03</div>
-                <h3 className="experience-title" style={{ color: '#FFD700', fontFamily: 'var(--font-heading)' }}>Modern Touch</h3>
-                <p className="experience-desc" style={{ color: '#F4A460' }}>Classic techniques meet contemporary presentation for an unforgettable dining experience</p>
-              </div>
-            </FadeInUp>
+        
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse" />
           </div>
         </div>
       </section>
 
       {/* Atmosphere Section */}
-      <section id="atmosphere" className="section" style={{ backgroundColor: '#FFF8DC' }}>
-        <div className="section-inner">
+      <section id="atmosphere" className="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="https://source.unsplash.com/1920x1080/?upscale mexican restaurant interior warm lighting terracotta" 
+            alt="" 
+            className="w-full h-full object-cover" 
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+        
+        <div className="relative text-center text-white max-w-3xl px-6">
           <FadeInUp delay={0}>
-            <div className="section-header tile-border">
-              <div className="section-label" style={{ color: '#D73502' }}>Experience</div>
-              <h2 className="section-title" style={{ fontFamily: 'var(--font-heading)', color: '#2F1B14' }}>Vibrant Atmosphere</h2>
-              <p className="section-desc" style={{ color: '#2F1B14' }}>Feel the warmth and passion of authentic Mexican hospitality</p>
-            </div>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 font-[var(--font-heading)]">
+              An Atmosphere of Warmth & Sophistication
+            </h2>
           </FadeInUp>
-          <div className="testimonials-grid">
-            <FadeInUp delay={200}>
-              <div className="testimonial-card hover-flame" style={{ backgroundColor: '#FFF' }}>
-                <div className="testimonial-stars" style={{ color: '#FFD700' }}>★★★★★</div>
-                <blockquote className="testimonial-text" style={{ color: '#2F1B14' }}>"The moment you walk in, you're transported to Mexico. The flavors are incredible and the atmosphere is absolutely electric. This is authentic Mexican dining at its finest."</blockquote>
-                <div className="testimonial-author" style={{ color: '#D73502' }}>Maria Rodriguez</div>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={400}>
-              <div className="testimonial-card hover-flame" style={{ backgroundColor: '#FFF' }}>
-                <div className="testimonial-stars" style={{ color: '#FFD700' }}>★★★★★</div>
-                <blockquote className="testimonial-text" style={{ color: '#2F1B14' }}>"Every dish is a masterpiece. The carne asada is perfection and the mole sauce is unlike anything I've ever tasted. The staff makes you feel like family."</blockquote>
-                <div className="testimonial-author" style={{ color: '#D73502' }}>James Wilson</div>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={600}>
-              <div className="testimonial-card hover-flame" style={{ backgroundColor: '#FFF' }}>
-                <div className="testimonial-stars" style={{ color: '#FFD700' }}>★★★★★</div>
-                <blockquote className="testimonial-text" style={{ color: '#2F1B14' }}>"Fuego has become our go-to spot for special occasions. The food is consistently amazing and the vibrant decor creates such a festive atmosphere."</blockquote>
-                <div className="testimonial-author" style={{ color: '#D73502' }}>Sofia Chen</div>
-              </div>
-            </FadeInUp>
-          </div>
+          <FadeInUp delay={200}>
+            <p className="text-xl text-white/80 leading-relaxed">
+              Step into a space where traditional Mexican warmth meets contemporary elegance
+            </p>
+          </FadeInUp>
         </div>
       </section>
 
-      {/* Location Section */}
-      <section id="location" className="section section-alt adobe-texture" style={{ 
-        backgroundColor: '#F4A460',
-        backgroundImage: 'linear-gradient(rgba(244, 164, 96, 0.95), rgba(244, 164, 96, 0.95)), url(https://source.unsplash.com/1920x1080/?colorful%20mexican%20tile%20patterns%20traditional%20handmade%20ceramic)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-        <div className="section-inner">
-          <FadeInUp delay={0}>
-            <div className="section-header tile-border">
-              <div className="section-label" style={{ color: '#2F1B14' }}>Visit Us</div>
-              <h2 className="section-title" style={{ fontFamily: 'var(--font-heading)', color: '#2F1B14' }}>Find Your Fire</h2>
-              <p className="section-desc" style={{ color: '#2F1B14' }}>Located in the heart of the city, ready to ignite your senses</p>
-            </div>
-          </FadeInUp>
-          <div className="experience-grid">
-            <FadeInUp delay={200}>
-              <div className="experience-step">
-                <div className="experience-number" style={{ backgroundColor: '#D73502', color: '#FFF8DC' }}>📍</div>
-                <h3 className="experience-title" style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Prime Location</h3>
-                <p className="experience-desc" style={{ color: '#2F1B14' }}>123 Flame Street, Spice City, SC 12345<br/>Easy parking and public transport access</p>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={400}>
-              <div className="experience-step">
-                <div className="experience-number" style={{ backgroundColor: '#D73502', color: '#FFF8DC' }}>🕐</div>
-                <h3 className="experience-title" style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Open Daily</h3>
-                <p className="experience-desc" style={{ color: '#2F1B14' }}>Mon-Thu: 11am-10pm<br/>Fri-Sat: 11am-11pm<br/>Sun: 12pm-9pm</p>
-              </div>
-            </FadeInUp>
-            <FadeInUp delay={600}>
-              <div className="experience-step">
-                <div className="experience-number" style={{ backgroundColor: '#D73502', color: '#FFF8DC' }}>🎉</div>
-                <h3 className="experience-title" style={{ color: '#2F1B14', fontFamily: 'var(--font-heading)' }}>Private Events</h3>
-                <p className="experience-desc" style={{ color: '#2F1B14' }}>Book our private dining room for celebrations, corporate events, and special occasions</p>
-              </div>
-            </FadeInUp>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="cta-section adobe-texture" style={{ backgroundColor: '#2F1B14' }}>
-        <div className="section-inner">
-          <FadeInUp delay={0}>
-            <ShineBorder 
-              color={['#D73502', '#F4A460', '#FFD700']} 
-              borderWidth={3} 
-              duration={2}
-              className="p-8 text-center"
-            >
-              <h2 style={{ fontFamily: 'var(--font-heading)', color: '#FFF8DC', marginBottom: '16px', fontSize: '2.5rem' }}>
-                Ready to Ignite Your Taste Buds?
+      {/* Menu Showcase Section */}
+      <section id="menu-showcase" className="py-24 px-6 paper-texture">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <FadeInUp delay={0}>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 font-[var(--font-heading)] text-[var(--color-accent)]">
+                Crafted Daily, Served with Passion
               </h2>
-              <p style={{ color: '#F4A460', marginBottom: '32px', fontSize: '1.2rem' }}>
-                Experience the authentic flavors of Mexico. Reserve your table today and let the fire begin.
+            </FadeInUp>
+            <FadeInUp delay={200}>
+              <p className="text-lg text-[var(--color-muted)] max-w-2xl mx-auto">
+                Our signature dishes celebrate authentic Mexican flavors with modern refinement
               </p>
-              <div className="hero-buttons">
-                <a href="#contact" className="btn-primary" style={{ backgroundColor: '#D73502', borderColor: '#D73502' }}>Make Reservation</a>
-                <a href="tel:(555)123-3473" className="btn-outline" style={{ borderColor: '#FFD700', color: '#FFD700' }}>Call Now</a>
+            </FadeInUp>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <FadeInUp delay={0} className="space-y-8">
+              <div className="flex justify-between items-start gap-6 pb-6 border-b border-[var(--color-surface)]">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2 font-[var(--font-heading)]">Street Tacos</h3>
+                  <p className="text-[var(--color-muted)] text-sm leading-relaxed">
+                    Served on handmade tortillas with your choice of carne asada, carnitas, or grilled fish
+                  </p>
+                </div>
+                <span className="text-[var(--color-accent)] font-medium whitespace-nowrap">Market Price</span>
               </div>
+              
+              <div className="flex justify-between items-start gap-6 pb-6 border-b border-[var(--color-surface)]">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2 font-[var(--font-heading)]">Mole Enchiladas</h3>
+                  <p className="text-[var(--color-muted)] text-sm leading-relaxed">
+                    Traditional enchiladas with our house-made mole poblano, crafted from 20 ingredients
+                  </p>
+                </div>
+                <span className="text-[var(--color-accent)] font-medium whitespace-nowrap">Market Price</span>
+              </div>
+              
+              <div className="flex justify-between items-start gap-6 pb-6 border-b border-[var(--color-surface)]">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2 font-[var(--font-heading)]">Tableside Guacamole</h3>
+                  <p className="text-[var(--color-muted)] text-sm leading-relaxed">
+                    Fresh avocados prepared to your taste with traditional molcajete presentation
+                  </p>
+                </div>
+                <span className="text-[var(--color-accent)] font-medium whitespace-nowrap">Market Price</span>
+              </div>
+            </FadeInUp>
+            
+            <FadeInUp delay={200} className="space-y-8">
+              <div className="flex justify-between items-start gap-6 pb-6 border-b border-[var(--color-surface)]">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2 font-[var(--font-heading)]">Carne Asada</h3>
+                  <p className="text-[var(--color-muted)] text-sm leading-relaxed">
+                    Prime beef grilled to perfection, served with fresh tortillas and pico de gallo
+                  </p>
+                </div>
+                <span className="text-[var(--color-accent)] font-medium whitespace-nowrap">Market Price</span>
+              </div>
+              
+              <div className="flex justify-between items-start gap-6 pb-6 border-b border-[var(--color-surface)]">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2 font-[var(--font-heading)]">Churros</h3>
+                  <p className="text-[var(--color-muted)] text-sm leading-relaxed">
+                    House-made churros with cinnamon sugar and chocolate dipping sauce
+                  </p>
+                </div>
+                <span className="text-[var(--color-accent)] font-medium whitespace-nowrap">Market Price</span>
+              </div>
+              
+              <div className="mt-8">
+                <img 
+                  src="https://source.unsplash.com/600x400/?flame grilled carne asada mexican fine dining" 
+                  alt="Signature dishes" 
+                  className="w-full h-64 object-cover rounded-2xl" 
+                />
+              </div>
+            </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Highlight Section */}
+      <section id="feature-highlight" className="py-24 px-6 bg-[var(--color-surface)]">
+        <div className="max-w-6xl mx-auto">
+          <FadeInUp delay={0}>
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 font-[var(--font-heading)] text-[var(--color-accent)]">
+              The Fuego Difference
+            </h2>
+          </FadeInUp>
+          
+          <div className="space-y-32">
+            <FadeInUp delay={0}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                  <h3 className="text-3xl font-bold mb-4 font-[var(--font-heading)]">Handmade Tortillas</h3>
+                  <p className="text-lg text-[var(--color-muted)] leading-relaxed">
+                    Pressed fresh daily using traditional techniques and premium masa. Each tortilla is a work of art, crafted with the same care and attention our ancestors brought to this ancient practice.
+                  </p>
+                </div>
+                <div className="rounded-2xl overflow-hidden">
+                  <img 
+                    src="https://source.unsplash.com/600x400/?handmade tortillas being pressed mexican restaurant kitchen" 
+                    alt="Handmade tortillas" 
+                    className="w-full h-80 object-cover hover:scale-105 transition duration-500" 
+                  />
+                </div>
+              </div>
+            </FadeInUp>
+            
+            <FadeInUp delay={200}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center lg:[&>:first-child]:order-2">
+                <div>
+                  <h3 className="text-3xl font-bold mb-4 font-[var(--font-heading)]">Tableside Theater</h3>
+                  <p className="text-lg text-[var(--color-muted)] leading-relaxed">
+                    Fresh guacamole prepared at your table in authentic molcajete bowls. Watch as our skilled team transforms simple ingredients into culinary magic right before your eyes.
+                  </p>
+                </div>
+                <div className="rounded-2xl overflow-hidden">
+                  <img 
+                    src="https://source.unsplash.com/600x400/?tableside guacamole preparation molcajete fresh ingredients" 
+                    alt="Tableside guacamole" 
+                    className="w-full h-80 object-cover hover:scale-105 transition duration-500" 
+                  />
+                </div>
+              </div>
+            </FadeInUp>
+            
+            <FadeInUp delay={400}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                  <h3 className="text-3xl font-bold mb-4 font-[var(--font-heading)]">Premium Spirits</h3>
+                  <p className="text-lg text-[var(--color-muted)] leading-relaxed">
+                    50+ carefully curated tequilas and mezcals with expert recommendations. Our spirits program celebrates the artistry of Mexican distillation with selections from renowned and boutique producers.
+                  </p>
+                </div>
+                <div className="rounded-2xl overflow-hidden">
+                  <img 
+                    src="https://source.unsplash.com/600x400/?premium tequila bar display bottles backlit amber" 
+                    alt="Premium tequila collection" 
+                    className="w-full h-80 object-cover hover:scale-105 transition duration-500" 
+                  />
+                </div>
+              </div>
+            </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="gallery" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeInUp delay={0}>
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 font-[var(--font-heading)] text-[var(--color-accent)]">
+              A Feast for the Senses
+            </h2>
+          </FadeInUp>
+          
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+            <FadeInUp delay={0} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x600/?upscale mexican restaurant interior warm lighting" 
+                alt="Restaurant interior" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+            
+            <FadeInUp delay={100} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x500/?elegant restaurant patio dining scottsdale evening" 
+                alt="Patio dining" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+            
+            <FadeInUp delay={200} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x700/?mexican fine dining plated dish" 
+                alt="Fine dining presentation" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+            
+            <FadeInUp delay={300} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x450/?tequila cocktail bar mexican restaurant" 
+                alt="Craft cocktails" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+            
+            <FadeInUp delay={400} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x550/?mexican restaurant chef cooking flame" 
+                alt="Chef at work" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+            
+            <FadeInUp delay={500} className="break-inside-avoid rounded-xl overflow-hidden">
+              <img 
+                src="https://source.unsplash.com/400x480/?mexican restaurant warm lighting atmosphere" 
+                alt="Restaurant atmosphere" 
+                className="w-full hover:scale-105 transition duration-500" 
+              />
+            </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section id="story" className="py-24 px-6 bg-[var(--color-surface)]">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <FadeInUp delay={0} className="rounded-2xl overflow-hidden">
+            <img 
+              src="https://source.unsplash.com/700x600/?mexican restaurant chef traditional cooking" 
+              alt="Our culinary story" 
+              className="w-full h-[600px] object-cover" 
+            />
+          </FadeInUp>
+          
+          <FadeInUp delay={200}>
+            <div>
+              <span className="text-sm font-semibold text-[var(--color-accent)] uppercase tracking-wide">Our Journey</span>
+              <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-6 font-[var(--font-heading)]">A Passion for Authentic Excellence</h2>
+              <p className="text-lg text-[var(--color-muted)] mb-6 leading-relaxed">
+                Our culinary journey brings traditional Mexican flavors to Scottsdale's sophisticated palate
+              </p>
+              <div className="space-y-4 text-[var(--color-muted)] leading-relaxed">
+                <p>
+                  At Fuego, we believe that exceptional Mexican cuisine begins with respect for tradition and commitment to craftsmanship. Every tortilla is hand-pressed, every mole is carefully balanced, and every tequila is selected for its story.
+                </p>
+                <p>
+                  We've created a space where the warmth of Mexican hospitality meets the refinement Scottsdale deserves. Our kitchen is a theater of authentic techniques, where ancient recipes meet contemporary presentation, creating dishes that honor the past while embracing the future.
+                </p>
+              </div>
+            </div>
+          </FadeInUp>
+        </div>
+      </section>
+
+      {/* Booking CTA Section */}
+      <section id="booking-cta" className="relative py-32 px-6 overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="https://source.unsplash.com/1920x800/?elegant restaurant patio dining scottsdale evening" 
+            alt="" 
+            className="w-full h-full object-cover" 
+          />
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 flame-gradient opacity-30" />
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto text-center text-white">
+          <FadeInUp delay={0}>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 font-[var(--font-heading)]">
+              Experience Fuego Tonight
+            </h2>
+          </FadeInUp>
+          <FadeInUp delay={200}>
+            <p className="text-xl text-white/80 mb-4">
+              Open Tuesday-Sunday, 11AM-10PM
+            </p>
+            <p className="text-sm text-white/60 mb-10">
+              Private dining room accommodates up to 40 guests for special events
+            </p>
+          </FadeInUp>
+          <FadeInUp delay={400}>
+            <ShineBorder 
+              borderRadius={50} 
+              borderWidth={2} 
+              duration={3} 
+              color={['#B85450', '#D4A574']} 
+              className="inline-block"
+            >
+              <a 
+                href="tel:+1-555-FUEGO" 
+                className="inline-block px-12 py-4 bg-[var(--color-primary)] text-white font-bold rounded-full text-lg hover:bg-[var(--color-primary)]/90 transition-all duration-300 transform hover:scale-105"
+              >
+                Make Reservation
+              </a>
             </ShineBorder>
+          </FadeInUp>
+          <FadeInUp delay={600}>
+            <p className="text-white/70 mt-6">
+              Private Dining Available
+            </p>
           </FadeInUp>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="section" style={{ backgroundColor: '#FFF8DC' }}>
-        <div className="section-inner">
-          <FadeInUp delay={0}>
-            <div className="section-header tile-border">
-              <div className="section-label" style={{ color: '#D73502' }}>Get In Touch</div>
-              <h2 className="section-title" style={{ fontFamily: 'var(--font-heading)', color: '#2F1B14' }}>Contact Fuego</h2>
-              <p className="section-desc" style={{ color: '#2F1B14' }}>Ready to experience authentic Mexican fire? Reach out to us</p>
-            </div>
-          </FadeInUp>
-          <div className="contact-section">
-            <FadeInUp delay={200}>
-              <div className="contact-info">
-                <div className="contact-item">
-                  <div className="contact-label" style={{ color: '#D73502' }}>Address</div>
-                  <p style={{ color: '#2F1B14' }}>123 Flame Street<br/>Spice City, SC 12345</p>
-                </div>
-                <div className="contact-item">
-                  <div className="contact-label" style={{ color: '#D73502' }}>Phone</div>
-                  <a href="tel:(555)123-3473" style={{ color: '#2F1B14' }}>(555) 123-FIRE</a>
-                </div>
-                <div className="contact-item">
-                  <div className="contact-label" style={{ color: '#D73502' }}>Email</div>
-                  <a href="mailto:hello@fuegorestaurant.com" style={{ color: '#2F1B14' }}>hello@fuegorestaurant.com</a>
-                </div>
-                <div className="contact-item">
-                  <div className="contact-label" style={{ color: '#D73502' }}>Hours</div>
-                  <p style={{ color: '#2F1B14' }}>Mon-Thu: 11am-10pm<br/>Fri-Sat: 11am-11pm<br/>Sun: 12pm-9pm</p>
-                </div>
+      <section id="contact" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <div className="lg:col-span-2 flex flex-col justify-center">
+            <FadeInUp delay={0}>
+              <h2 className="text-4xl font-bold mb-6 font-[var(--font-heading)] text-[var(--color-accent)]">
+                Visit Us in Scottsdale
+              </h2>
+            </FadeInUp>
+            
+            <FadeInUp delay={200} className="space-y-6">
+              <div>
+                <span className="font-semibold block text-[var(--color-accent)]">Location</span>
+                <p className="text-[var(--color-muted)]">Scottsdale, Arizona</p>
+              </div>
+              
+              <div>
+                <span className="font-semibold block text-[var(--color-accent)]">Hours</span>
+                <p className="text-[var(--color-muted)]">Tuesday-Sunday: 11AM-10PM, Closed Mondays</p>
+              </div>
+              
+              <div>
+                <span className="font-semibold block text-[var(--color-accent)]">Reservations</span>
+                <p className="text-[var(--color-muted)] mb-4">Reservations recommended for optimal dining experience</p>
+                <a 
+                  href="#booking-cta" 
+                  className="inline-block px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg font-medium hover:bg-[var(--color-primary)]/90 transition-colors"
+                >
+                  Book Your Table
+                </a>
               </div>
             </FadeInUp>
-            <FadeInUp delay={400}>
-              <form className="contact-form" style={{ backgroundColor: '#FFF', padding: '2rem', borderRadius: '8px', boxShadow: '0 4px 20px rgba(215, 53, 2, 0.1)' }}>
-                <div className="form-group">
-                  <label style={{ color: '#2F1B14' }}>Name</label>
-                  <input type="text" required style={{ borderColor: '#F4A460' }} />
-                </div>
-                <div className="form-group">
-                  <label style={{ color: '#2F1B14' }}>Email</label>
-                  <input type="email" required style={{ borderColor: '#F4A460' }} />
-                </div>
-                <div className="form-group">
-                  <label style={{ color: '#2F1B14' }}>Phone</label>
-                  <input type="tel" style={{ borderColor: '#F4A460' }} />
-                </div>
-                <div className="form-group">
-                  <label style={{ color: '#2F1B14' }}>Message</label>
-                  <textarea rows={4} required style={{ borderColor: '#F4A460' }}></textarea>
-                </div>
-                <button type="submit" className="btn-primary" style={{ backgroundColor: '#D73502', borderColor: '#D73502', width: '100%' }}>Send Message</button>
-              </form>
-            </FadeInUp>
           </div>
+          
+          <FadeInUp delay={400} className="lg:col-span-3 rounded-2xl overflow-hidden bg-[var(--color-surface)] p-8">
+            <div className="w-full h-80 bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-accent)]/20 rounded-xl flex items-center justify-center text-center">
+              <div>
+                <div className="w-16 h-16 bg-[var(--color-accent)]/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl">📍</span>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Find Us in Scottsdale</h3>
+                <p className="text-[var(--color-muted)] text-sm">Interactive map and directions available</p>
+              </div>
+            </div>
+          </FadeInUp>
         </div>
       </section>
     </>
