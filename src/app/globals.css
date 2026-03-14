@@ -3,7 +3,7 @@
 
 @theme {
   --color-primary: #D73502;
-  --color-secondary: #8B4513;
+  --color-secondary: #F4A460;
   --color-accent: var(--kit-accent);
   --color-background: var(--kit-bg);
   --color-text: var(--kit-text);
@@ -12,12 +12,12 @@
 }
 
 :root {
-  --kit-bg: #1A0E0A;
-  --kit-surface: color-mix(in srgb, #1A0E0A 85%, #ffffff);
-  --kit-border: color-mix(in srgb, #1A0E0A 70%, #ffffff);
+  --kit-bg: #FFF8DC;
+  --kit-surface: color-mix(in srgb, #FFF8DC 85%, #ffffff);
+  --kit-border: color-mix(in srgb, #FFF8DC 70%, #ffffff);
   --kit-accent: #D73502;
   --kit-accent-dark: color-mix(in srgb, #D73502 80%, #000000);
-  --kit-text: #F5E6D3;
-  --kit-text-muted: color-mix(in srgb, #F5E6D3 70%, transparent);
-  --kit-text-dim: color-mix(in srgb, #F5E6D3 45%, transparent);
+  --kit-text: #2F1B14;
+  --kit-text-muted: color-mix(in srgb, #2F1B14 70%, transparent);
+  --kit-text-dim: color-mix(in srgb, #2F1B14 45%, transparent);
 }
